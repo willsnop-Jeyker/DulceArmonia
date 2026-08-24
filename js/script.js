@@ -122,25 +122,22 @@ function initMobileNav() {
   });
 }
 
-// En mobile la barra se esconde al bajar y reaparece al subir, para ganar
-// espacio de pantalla; en desktop se queda siempre fija y visible.
+// La barra se esconde al bajar y reaparece al subir, en cualquier tamaño de pantalla.
 function initHeaderScroll() {
   const header = document.getElementById('siteHeader');
   const nav = document.getElementById('mainNav');
-  const mobileQuery = window.matchMedia('(max-width: 860px)');
   let lastScrollY = window.scrollY;
 
   function onScroll() {
     const currentY = window.scrollY;
     header.classList.toggle('is-scrolled', currentY > 40);
 
-    const isMobile = mobileQuery.matches;
     const navOpen = nav.classList.contains('is-open');
     const delta = currentY - lastScrollY;
 
-    if (isMobile && !navOpen && currentY > 80 && Math.abs(delta) > 5) {
+    if (!navOpen && currentY > 80 && Math.abs(delta) > 5) {
       header.classList.toggle('is-hidden', delta > 0);
-    } else if (!isMobile || currentY <= 80 || navOpen) {
+    } else if (currentY <= 80 || navOpen) {
       header.classList.remove('is-hidden');
     }
 
@@ -289,7 +286,39 @@ function initMagneticButtons() {
   });
 }
 
+// Scroll con inercia (Lenis): el scroll de toda la página se siente más fluido,
+// con un poco de peso, en vez del salto seco del scroll nativo. Se apaga solo si
+// el usuario prefiere menos movimiento, o si la librería no llegó a cargar (CDN caído).
+function initSmoothScroll() {
+  if (prefersReducedMotion || typeof Lenis === 'undefined') return;
+
+  const lenis = new Lenis({
+    duration: 1.1,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Los links con # (nav, "Ver Tortas/Tartas", flecha del hero) usan el scroll
+  // suave de Lenis en vez del salto instantáneo del navegador.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId.length < 2) return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -20, duration: 1.2 });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initSmoothScroll();
   initScrollReveal();
   renderProductos('tortas');
   buildCarousel();
