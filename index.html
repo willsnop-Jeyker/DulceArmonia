@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
 
@@ -40,7 +40,10 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-photo-wrap" aria-hidden="true">
-      <img class="hero-photo" id="heroPhoto" src="assets/images/galeria_vintage.jpg" alt="">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/images/hero_mobile.jpg?v=2">
+        <img class="hero-photo" id="heroPhoto" src="assets/images/hero_desktop.jpg?v=2" alt="">
+      </picture>
       <div class="hero-scrim"></div>
     </div>
     <div class="hero-frame" aria-hidden="true"></div>
@@ -118,7 +121,7 @@
       <div class="carousel-row" data-direction="left" data-duration="46">
         <div class="carousel-track"></div>
       </div>
-      <div class="carousel-row" data-direction="right" data-duration="54">
+      <div class="carousel-row" data-direction="right" data-duration="46">
         <div class="carousel-track"></div>
       </div>
       <div class="carousel-row" data-direction="left" data-duration="40">
@@ -256,16 +259,28 @@
   <p class="footer-credit">Diseño y desarrollo <a href="https://www.wbserviceinformatica.com.ar" target="_blank" rel="noopener">WB Service</a></p>
 </footer>
 
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="whatsapp-float"
+   href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20saber%20qu%C3%A9%20tienen%20disponible%20para%20entrega%20inmediata."
+   target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <span class="whatsapp-float-ring" aria-hidden="true"></span>
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16 4.5c-6.35 0-11.5 5.15-11.5 11.5 0 2.05.55 4.03 1.58 5.77L4.5 27.5l5.87-1.54A11.44 11.44 0 0 0 16 27.5c6.35 0 11.5-5.15 11.5-11.5S22.35 4.5 16 4.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M11.3 10.9c.24-.53.5-.54.73-.55.19-.01.4-.01.58-.01.19 0 .44-.07.68.53.25.6.86 2.08.94 2.23.08.15.13.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.26 1.63 2.04 1.12 1 2.07 1.32 2.36 1.47.3.15.47.13.64-.08.17-.2.73-.85.93-1.14.19-.3.39-.24.65-.15.27.1 1.71.81 2 .96.3.15.49.22.56.35.08.13.08.75-.17 1.47-.25.72-1.46 1.4-2.03 1.48-.53.08-1.02.24-3.4-.75-2.87-1.19-4.68-4.1-4.82-4.29-.14-.19-1.14-1.51-1.14-2.89 0-1.37.72-2.05.97-2.34Z" fill="#fff"/>
+  </svg>
+</a>
+
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
   <figure class="lightbox-figure">
     <img id="lightboxImg" src="" alt="">
     <figcaption id="lightboxCaption"></figcaption>
+    <p id="lightboxDescription" class="lightbox-description"></p>
   </figure>
 </div>
 
 <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
-<script src="js/script.js?v=8"></script>
+<script src="js/script.js?v=15"></script>
 </body>
 </html>

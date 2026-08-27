@@ -122,6 +122,7 @@ button { font-family: inherit; }
   align-items: center;
   gap: 10px;
   padding: 16px 34px;
+  border-radius: 999px;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.78rem;
@@ -161,17 +162,19 @@ button { font-family: inherit; }
 .btn-outline:hover { border-color: var(--plum); }
 
 .btn-fill-light {
-  background: #fff;
-  color: var(--plum);
-  border-color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
 }
-.btn-fill-light:hover { background: var(--pink); border-color: var(--pink); }
+.btn-fill-light:hover { background: rgba(255, 255, 255, 0.28); border-color: #fff; }
 
 .btn-ghost-on-photo {
-  border-color: rgba(255,255,255,0.65);
+  border-color: rgba(255,255,255,0.45);
   color: #fff;
 }
-.btn-ghost-on-photo:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+.btn-ghost-on-photo:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.8); }
 
 /* Magnetic glow: JS sets --x/--y from pointer position, a radial highlight follows the cursor */
 .btn-magnetic {
@@ -189,8 +192,7 @@ button { font-family: inherit; }
   transition: opacity 0.3s ease;
 }
 .btn-magnetic:hover::before { opacity: 1; }
-.btn-fill.btn-magnetic::before,
-.btn-fill-light.btn-magnetic::before {
+.btn-fill.btn-magnetic::before {
   background: radial-gradient(160px circle at var(--x, 50%) var(--y, 50%), rgba(58,42,77,0.18), transparent 70%);
 }
 
@@ -220,7 +222,7 @@ button { font-family: inherit; }
   background: transparent;
   border-bottom: 1px solid transparent;
   box-shadow: 0 0 0 rgba(58, 42, 77, 0);
-  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.35s ease;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease);
 }
 
 .site-header.is-scrolled {
@@ -288,6 +290,7 @@ button { font-family: inherit; }
 
 .nav-cta {
   border: 1px solid var(--plum);
+  border-radius: 999px;
   color: var(--plum);
   padding: 10px 22px;
   font-weight: 500;
@@ -340,7 +343,7 @@ button { font-family: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translateY(var(--hero-py, 0px)) scale(1.18);
+  transform: translateY(var(--hero-py, 0px)) scale(1.06);
   will-change: transform;
 }
 
@@ -348,8 +351,8 @@ button { font-family: inherit; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(30, 20, 42, 0.75) 0%, rgba(30, 20, 42, 0.35) 42%, rgba(58, 42, 77, 0.28) 100%),
-    linear-gradient(100deg, rgba(30, 20, 42, 0.35) 0%, rgba(30, 20, 42, 0.05) 55%);
+    linear-gradient(0deg, rgba(30, 20, 42, 0.65) 0%, rgba(30, 20, 42, 0.28) 42%, rgba(58, 42, 77, 0.2) 100%),
+    linear-gradient(100deg, rgba(30, 20, 42, 0.25) 0%, rgba(30, 20, 42, 0.02) 55%);
 }
 
 .hero-frame {
@@ -389,8 +392,14 @@ button { font-family: inherit; }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 16px;
   justify-content: center;
+}
+
+.hero-actions .btn {
+  padding: 12px 26px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
 }
 
 /* Staggered cinematic entrance: blur + rise + fade, no scroll trigger needed (above the fold) */
@@ -617,18 +626,27 @@ button { font-family: inherit; }
 
 .product-consult {
   margin-top: auto;
-  padding-top: 14px;
-  font-weight: 500;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  color: var(--plum);
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border-top: 1px solid var(--hairline);
-  transition: color 0.3s ease, gap 0.3s ease;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--plum);
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, gap 0.35s ease;
 }
-.product-consult:hover { color: var(--pink-dark); gap: 12px; }
+.product-consult:hover {
+  color: var(--pink-dark);
+  border-color: var(--pink);
+  background: var(--pink-light);
+  box-shadow: 0 0 14px rgba(239, 168, 196, 0.4);
+  gap: 9px;
+}
 
 .menu-footnote {
   text-align: center;
@@ -876,6 +894,45 @@ button { font-family: inherit; }
 }
 .footer-credit a:hover { color: #fff; border-color: #fff; }
 
+/* ===== Botón flotante de WhatsApp ===== */
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--lilac-dark), var(--pink-dark));
+  box-shadow: 0 10px 28px rgba(58, 42, 77, 0.35);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+}
+.whatsapp-float svg { width: 28px; height: 28px; position: relative; z-index: 1; }
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 16px 34px rgba(58, 42, 77, 0.42);
+}
+
+.whatsapp-float-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  animation: whatsappBreathe 2.8s ease-out infinite;
+}
+@keyframes whatsappBreathe {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .whatsapp-float { right: 18px; bottom: 18px; width: 54px; height: 54px; }
+  .whatsapp-float svg { width: 25px; height: 25px; }
+}
+
 /* ===== Lightbox ===== */
 .lightbox {
   position: fixed;
@@ -921,6 +978,15 @@ button { font-family: inherit; }
   font-size: 1.2rem;
   color: #fff;
 }
+
+.lightbox-description {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.lightbox-description:empty { display: none; }
 
 .lightbox-close {
   position: absolute;
