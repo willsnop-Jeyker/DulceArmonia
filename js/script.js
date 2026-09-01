@@ -1,37 +1,8 @@
-const WHATSAPP_NUMBER = '5493444520791';
-const PLACEHOLDER_IMAGE = 'assets/images/placeholder.svg';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Catálogo: para agregar/quitar un producto, editar este array (no hace falta tocar el HTML).
-const productos = [
-  { categoria: 'tortas', nombre: 'Matilda', slug: 'torta_matilda', descripcion: 'Bizcochuelo de chocolate con dulce de leche y ganache.' },
-  { categoria: 'tortas', nombre: 'Red Velvet', slug: 'torta_red_velvet', descripcion: 'Bizcochuelo aterciopelado de cacao con frosting de queso crema.' },
-  { categoria: 'tortas', nombre: 'Cheesecake', slug: 'torta_cheesecake', descripcion: 'Cheesecake horneado con coulis de frutos rojos.' },
-  { categoria: 'tortas', nombre: 'Carrot Cake', slug: 'torta_carrot_cake', descripcion: 'Bizcochuelo de zanahoria y especias con frosting de queso crema.' },
-  { categoria: 'tortas', nombre: 'Tiramisú', slug: 'torta_tiramisu', descripcion: 'Bizcochuelo embebido en café con crema de mascarpone y cacao.' },
-  { categoria: 'tortas', nombre: 'Selva Negra', slug: 'torta_selva_negra', descripcion: 'Bizcochuelo de chocolate con cerezas y crema chantilly.' },
-  { categoria: 'tortas', nombre: 'Chajá', slug: 'torta_chaja', descripcion: 'Merengue, crema y duraznos entre capas de bizcochuelo.' },
-  { categoria: 'tortas', nombre: 'Chocotorta', slug: 'torta_chocotorta', descripcion: 'Capas de galletitas de chocolate con dulce de leche y queso crema.' },
-  { categoria: 'tortas', nombre: 'Rogel', slug: 'torta_rogel', descripcion: 'Capas finas de masa con dulce de leche y merengue italiano.' },
-  { categoria: 'tortas', nombre: 'Brownie', slug: 'torta_brownie', descripcion: 'Bizcochuelo húmedo de chocolate y nueces.' },
-  { categoria: 'tortas', nombre: 'Limón y Arándanos', slug: 'torta_limon_y_arandanos', descripcion: 'Bizcochuelo de limón con curd cítrico y arándanos.' },
-  { categoria: 'tortas', nombre: 'Pistacho y Frutos Rojos', slug: 'torta_pistacho_y_frutos_rojos', descripcion: 'Crema de pistacho con frutos rojos frescos.' },
-  { categoria: 'tortas', nombre: 'Torta Helada', slug: 'torta_helada', descripcion: 'Postre helado de crema y chocolate, ideal para el calor.' },
-  { categoria: 'tortas', nombre: 'Torta Salada', slug: 'torta_salada', descripcion: 'Capas de pan de miga con rellenos salados a elección.' },
-  { categoria: 'tartas', nombre: 'Lemon Pie', slug: 'tarta_lemon_pie', descripcion: 'Base de masa dulce con curd de limón y merengue tostado.' },
-  { categoria: 'tartas', nombre: 'Frutilla', slug: 'tarta_frutilla', estacional: true, descripcion: 'Base de masa dulce con crema pastelera y frutillas frescas.' },
-  { categoria: 'tartas', nombre: 'Durazno', slug: 'tarta_durazno', estacional: true, descripcion: 'Base de masa dulce con crema y duraznos en almíbar.' },
-  { categoria: 'tartas', nombre: 'Frutal', slug: 'tarta_frutal', estacional: true, descripcion: 'Base de masa dulce con crema pastelera y frutas de estación.' },
-  { categoria: 'tartas', nombre: 'Coco', slug: 'tarta_coco', descripcion: 'Base de masa dulce con dulce de leche y coco rallado.' },
-  { categoria: 'tartas', nombre: 'Pastafrola', slug: 'tarta_pastafrola', descripcion: 'Masa quebrada rellena de dulce de membrillo o batata.' },
-  { categoria: 'tartas', nombre: 'Ricota', slug: 'tarta_ricota', descripcion: 'Masa quebrada rellena de ricota, huevo y limón.' },
-  { categoria: 'tartas', nombre: 'Brownie', slug: 'tarta_brownie', descripcion: 'Base de brownie de chocolate con dulce de leche y merengue.' },
-];
-
-const sizesByCategory = {
-  tortas: 'Disponibles en diámetros de 16 cm, 18 cm y 20 cm.',
-  tartas: 'Disponibles en diámetros de 20 cm y 24 cm.',
-};
+// El menú (catálogo de tortas y tartas) vive directo en el HTML, no se genera por JS:
+// así carga rápido y funciona igual aunque el JS falle. Para agregar/quitar un
+// producto, editar las tarjetas <article class="product-card"> en index.html.
 
 // Galería de tortas personalizadas: alimenta el carrusel de 3 filas.
 // Cada fila del carrusel tiene sus propias fotos (ningún producto se repite entre filas).
@@ -66,57 +37,38 @@ const galeriaRows = [
 
 let revealObserver;
 
-function buildConsultaLink(nombreProducto) {
-  const mensaje = `Hola, quisiera consultar disponibilidad y precio de: ${nombreProducto}.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+// La píldora que marca la pestaña activa es un elemento aparte que se desliza
+// (transform + width) hasta la posición del botón activo, en vez de que cada
+// botón haga fade de su propio fondo. Acá se mide dónde está ese botón.
+function updateTabIndicator() {
+  const tabsContainer = document.querySelector('.menu-tabs');
+  const indicator = document.querySelector('.menu-tab-indicator');
+  const active = document.querySelector('.menu-tab.is-active');
+  if (!tabsContainer || !indicator || !active) return;
+
+  const containerRect = tabsContainer.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
+  tabsContainer.style.setProperty('--indicator-x', `${activeRect.left - containerRect.left}px`);
+  tabsContainer.style.setProperty('--indicator-width', `${activeRect.width}px`);
 }
 
-function renderProductos(filtro) {
-  const grid = document.getElementById('productGrid');
-  const sizeNote = document.getElementById('menuSizeNote');
-  grid.innerHTML = '';
-  sizeNote.textContent = sizesByCategory[filtro];
-
-  productos
-    .filter((p) => p.categoria === filtro)
-    .forEach((producto, index) => {
-      const card = document.createElement('article');
-      card.className = 'product-card reveal';
-      card.style.transitionDelay = `${Math.min(index, 6) * 0.06}s`;
-
-      card.innerHTML = `
-        <div class="product-photo-wrap" data-lightbox-trigger data-caption="${producto.nombre}" data-description="${producto.descripcion || ''}">
-          <img class="product-photo" src="assets/images/${producto.slug}.jpg" alt="${producto.nombre}"
-               loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGE}';">
-        </div>
-        <div class="product-body">
-          <h3 class="product-name">${producto.nombre}</h3>
-          <span class="product-tag">Precios sujetos a cotización</span>
-          ${producto.estacional ? '<p class="product-note">Sujeto a disponibilidad de fruta de estación.</p>' : ''}
-          <a class="product-consult" href="${buildConsultaLink(producto.nombre)}" target="_blank" rel="noopener">
-            Consultar <span>&rarr;</span>
-          </a>
-        </div>
-      `;
-
-      grid.appendChild(card);
-      if (revealObserver) revealObserver.observe(card);
-    });
-}
-
+// Las tarjetas ya están todas en el HTML; acá solo se alterna qué categoría se ve.
 function selectTab(filtro) {
   document.querySelectorAll('.menu-tab').forEach((tab) => {
     const active = tab.dataset.filter === filtro;
     tab.classList.toggle('is-active', active);
     tab.setAttribute('aria-selected', String(active));
   });
-  renderProductos(filtro);
+  document.querySelector('.menu-section').classList.toggle('filter-tartas', filtro === 'tartas');
+  updateTabIndicator();
 }
 
 function initMenuTabs() {
   document.querySelectorAll('.menu-tab').forEach((tab) => {
     tab.addEventListener('click', () => selectTab(tab.dataset.filter));
   });
+  updateTabIndicator();
+  window.addEventListener('resize', updateTabIndicator);
 }
 
 function initGotoTabLinks() {
@@ -160,7 +112,6 @@ function initHeaderScroll() {
 
   function onScroll() {
     const currentY = window.scrollY;
-    header.classList.toggle('is-scrolled', currentY > 40);
 
     const navOpen = nav.classList.contains('is-open');
     const delta = currentY - lastScrollY;
@@ -191,6 +142,24 @@ function initHeaderScroll() {
 
 function initScrollReveal() {
   const items = document.querySelectorAll('.reveal');
+
+  // Red de seguridad: si nada se reveló solo en los primeros segundos (lo esperable
+  // es que al menos el contenido de arriba de la pantalla ya se haya mostrado), algo
+  // falló en el IntersectionObserver, y se muestra todo el contenido igual en vez de
+  // dejarlo invisible para siempre. Si el sistema normal ya reveló algo, no interviene,
+  // para no arruinar el efecto de aparición al hacer scroll en el resto de la página.
+  const fallback = setTimeout(() => {
+    if (document.querySelectorAll('.reveal.is-visible').length === 0) {
+      items.forEach((item) => item.classList.add('is-visible'));
+    }
+  }, 3000);
+
+  if (typeof IntersectionObserver === 'undefined') {
+    clearTimeout(fallback);
+    items.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -262,13 +231,15 @@ function buildCarousel() {
     const sequence = [...orderedOnce, ...orderedOnce]; // duplicado para el loop -50%
 
     track.innerHTML = sequence
-      .map(
-        (item, i) => `
-        <figure class="carousel-card" data-lightbox-trigger data-caption="${item.alt}" ${i >= orderedOnce.length ? 'aria-hidden="true"' : ''}>
-          <img src="${item.src}" alt="${i >= orderedOnce.length ? '' : item.alt}" loading="lazy">
+      .map((item, i) => {
+        const isDuplicate = i >= orderedOnce.length;
+        const alt = isDuplicate ? '' : `${item.alt} - Dulce Armonía, pastelería artesanal en General Galarza`;
+        return `
+        <figure class="carousel-card" data-lightbox-trigger data-caption="${item.alt}" ${isDuplicate ? 'aria-hidden="true"' : ''}>
+          <img src="${item.src}" alt="${alt}">
         </figure>
-      `
-      )
+      `;
+      })
       .join('');
 
     track.style.setProperty('--duration', `${row.dataset.duration || 45}s`);
@@ -288,7 +259,10 @@ function initLightbox() {
     lightboxImg.src = src;
     lightboxImg.alt = caption || '';
     lightboxCaption.textContent = caption || '';
-    lightboxDescription.textContent = description || '';
+    // innerHTML a propósito: la descripción es contenido nuestro (escrito en el HTML
+    // del catálogo, no algo que tipee un visitante), y algunas fichas necesitan una
+    // listita de rellenos, no solo texto corrido.
+    lightboxDescription.innerHTML = description || '';
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -362,7 +336,6 @@ function initSmoothScroll() {
 document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initScrollReveal();
-  renderProductos('tortas');
   buildCarousel();
   initLightbox();
   initMenuTabs();

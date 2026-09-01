@@ -56,12 +56,15 @@ button { font-family: inherit; }
 .hide-mobile { display: inline; }
 
 /* ===== Reveal on scroll ===== */
-.reveal {
+/* Escondido solo si el JS confirmó que está activo (agrega la clase "js" al <html>
+   apenas arranca a cargar la página); si el JS falla o está desactivado, todo el
+   contenido queda visible de entrada, sin animación, en vez de perderse. */
+html.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), transition-delay 0s;
 }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Staggered reveal for grids: nth-child delay, capped so late items don't lag too long */
 .delivery-card.reveal:nth-child(1) { transition-delay: 0s; }
@@ -71,6 +74,7 @@ button { font-family: inherit; }
 .order-item.reveal:nth-child(1) { transition-delay: 0s; }
 .order-item.reveal:nth-child(2) { transition-delay: 0.1s; }
 .order-item.reveal:nth-child(3) { transition-delay: 0.2s; }
+.order-item.reveal:nth-child(4) { transition-delay: 0.3s; }
 
 /* ===== Motion: reduced ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -81,7 +85,7 @@ button { font-family: inherit; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, html.js .reveal { opacity: 1 !important; transform: none !important; }
   .hero-photo, .parallax-img { transform: none !important; }
   .carousel-track { animation: none !important; }
 }
@@ -162,19 +166,22 @@ button { font-family: inherit; }
 .btn-outline:hover { border-color: var(--plum); }
 
 .btn-fill-light {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.32);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
 }
-.btn-fill-light:hover { background: rgba(255, 255, 255, 0.28); border-color: #fff; }
+.btn-fill-light:hover { background: rgba(255, 255, 255, 0.45); border-color: #fff; }
 
 .btn-ghost-on-photo {
-  border-color: rgba(255,255,255,0.45);
+  border-color: rgba(255,255,255,0.6);
   color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.4);
 }
-.btn-ghost-on-photo:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.8); }
+.btn-ghost-on-photo:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
 
 /* Magnetic glow: JS sets --x/--y from pointer position, a radial highlight follows the cursor */
 .btn-magnetic {
@@ -215,21 +222,17 @@ button { font-family: inherit; }
 .text-link--light:hover { border-color: #fff; }
 
 /* ===== Header ===== */
+/* Fondo fijo siempre (no cambia con el scroll); lo único que se anima es
+   esconder/mostrar la barra entera al bajar/subir. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  box-shadow: 0 0 0 rgba(58, 42, 77, 0);
-  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease);
-}
-
-.site-header.is-scrolled {
   background: rgba(253, 250, 247, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hairline);
   box-shadow: 0 10px 30px rgba(58, 42, 77, 0.08);
+  transition: transform 0.4s var(--ease);
 }
 
 .site-header.is-hidden { transform: translateY(-100%); }
@@ -351,8 +354,8 @@ button { font-family: inherit; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(30, 20, 42, 0.65) 0%, rgba(30, 20, 42, 0.28) 42%, rgba(58, 42, 77, 0.2) 100%),
-    linear-gradient(100deg, rgba(30, 20, 42, 0.25) 0%, rgba(30, 20, 42, 0.02) 55%);
+    radial-gradient(58% 50% at 50% 46%, rgba(18, 10, 26, 0.32) 0%, rgba(18, 10, 26, 0.14) 60%, rgba(18, 10, 26, 0.05) 100%),
+    linear-gradient(0deg, rgba(18, 10, 26, 0.22) 0%, rgba(18, 10, 26, 0.06) 45%, rgba(18, 10, 26, 0.14) 100%);
 }
 
 .hero-frame {
@@ -376,7 +379,7 @@ button { font-family: inherit; }
   line-height: 0.98;
   color: #fff;
   margin-bottom: 30px;
-  text-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.55), 0 14px 46px rgba(0,0,0,0.4);
 }
 
 .hero-subtitle {
@@ -384,7 +387,8 @@ button { font-family: inherit; }
   margin: 0 auto 44px;
   font-size: 1.05rem;
   font-weight: 300;
-  color: rgba(255,255,255,0.88);
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.5);
 }
 
 .eyebrow.hero-in { color: var(--pink); }
@@ -517,39 +521,55 @@ button { font-family: inherit; }
 /* ===== Menu ===== */
 .menu-section { padding: 110px 0; background: var(--cream); }
 
+/* Selector tipo "switch" de dos opciones: se tiene que notar de una que es
+   clickeable y que hay dos categorías para elegir, no solo texto con subrayado.
+   La píldora activa es un elemento aparte que se desliza de una posición a la
+   otra (en vez de que cada botón haga fade de su propio fondo), como los
+   selectores de iOS/macOS. */
 .menu-tabs {
+  position: relative;
   display: flex;
-  justify-content: center;
-  gap: 44px;
-  margin: 44px 0 20px;
-  border-bottom: 1px solid var(--hairline);
+  width: fit-content;
+  margin: 44px auto 32px;
+  padding: 5px;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(58, 42, 77, 0.05);
+}
+
+.menu-tab-indicator {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  width: var(--indicator-width, 0px);
+  transform: translateX(var(--indicator-x, 0px));
+  background: var(--plum);
+  border-radius: 999px;
+  transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+  will-change: transform;
 }
 
 .menu-tab {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  padding: 0 0 20px;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  padding: 13px 24px;
   border: none;
-  background: none;
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  position: relative;
+  white-space: nowrap;
   transition: color 0.3s ease;
 }
-.menu-tab::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 2px;
-  background: var(--plum);
-  transform: scaleX(0);
-  transition: transform 0.35s var(--ease);
-}
-.menu-tab.is-active { color: var(--plum); }
-.menu-tab.is-active::after { transform: scaleX(1); }
 .menu-tab:hover { color: var(--plum); }
+.menu-tab.is-active { color: #fff; }
 
 .menu-size-note {
   text-align: center;
@@ -573,6 +593,44 @@ button { font-family: inherit; }
   flex-direction: column;
   overflow: hidden;
 }
+
+/* El menú vive entero en el HTML (para SEO y para que funcione sin JS);
+   por defecto se ve Tortas, y el botón "Tartas" solo alterna esta clase. */
+.menu-size-note[data-categoria="tartas"],
+.menu-next[data-categoria="tartas"],
+.product-card[data-categoria="tartas"] { display: none; }
+
+.menu-section.filter-tartas .menu-size-note[data-categoria="tortas"],
+.menu-section.filter-tartas .menu-next[data-categoria="tortas"],
+.menu-section.filter-tartas .product-card[data-categoria="tortas"] { display: none; }
+
+.menu-section.filter-tartas .menu-size-note[data-categoria="tartas"] { display: block; }
+.menu-section.filter-tartas .menu-next[data-categoria="tartas"] { display: block; }
+.menu-section.filter-tartas .product-card[data-categoria="tartas"] { display: flex; }
+
+.menu-next {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+.menu-next .text-link { margin-left: 8px; }
+
+.product-card.reveal:nth-child(1) { transition-delay: 0s; }
+.product-card.reveal:nth-child(2) { transition-delay: 0.06s; }
+.product-card.reveal:nth-child(3) { transition-delay: 0.12s; }
+.product-card.reveal:nth-child(4) { transition-delay: 0.18s; }
+.product-card.reveal:nth-child(5) { transition-delay: 0.24s; }
+.product-card.reveal:nth-child(6) { transition-delay: 0.3s; }
+.product-card.reveal:nth-child(n+7) { transition-delay: 0.36s; }
+.product-card.reveal:nth-child(15) { transition-delay: 0s; }
+.product-card.reveal:nth-child(16) { transition-delay: 0.06s; }
+.product-card.reveal:nth-child(17) { transition-delay: 0.12s; }
+.product-card.reveal:nth-child(18) { transition-delay: 0.18s; }
+.product-card.reveal:nth-child(19) { transition-delay: 0.24s; }
+.product-card.reveal:nth-child(20) { transition-delay: 0.3s; }
+.product-card.reveal:nth-child(n+21) { transition-delay: 0.36s; }
 
 .product-photo-wrap {
   aspect-ratio: 4 / 5;
@@ -745,6 +803,17 @@ button { font-family: inherit; }
 }
 .order-item p { color: var(--text-muted); font-weight: 300; font-size: 0.95rem; }
 .order-item strong { color: var(--plum); font-weight: 600; }
+
+.order-item--link {
+  margin: 0 -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+}
+.order-item--link:hover { background: var(--lilac-light); }
+.order-item-arrow { display: inline-block; transition: transform 0.3s ease; color: var(--pink-dark); font-weight: 600; }
+.order-item--link:hover .order-item-arrow { transform: translateX(4px); }
 
 .order-ctas {
   display: flex;
@@ -987,6 +1056,22 @@ button { font-family: inherit; }
   color: rgba(255, 255, 255, 0.55);
 }
 .lightbox-description:empty { display: none; }
+.lightbox-description p { margin-bottom: 6px; }
+.lightbox-description p:last-child { margin-bottom: 0; }
+.lightbox-description ul {
+  display: inline-block;
+  text-align: left;
+  margin: 6px 0;
+  padding: 0;
+}
+.lightbox-description li {
+  position: relative;
+  list-style: none;
+  padding-left: 16px;
+  margin-bottom: 4px;
+}
+.lightbox-description li::before { content: '–'; position: absolute; left: 0; color: var(--pink); }
+.lightbox-description strong { color: #fff; font-weight: 600; }
 
 .lightbox-close {
   position: absolute;
@@ -1046,7 +1131,6 @@ button { font-family: inherit; }
   .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
   .nav-toggle.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  .menu-tabs { gap: 24px; flex-wrap: wrap; }
   .order-item { gap: 20px; }
   .footer-grid { grid-template-columns: 1fr; padding: 60px 32px 50px; }
   .carousel-card { width: 190px; height: 150px; }

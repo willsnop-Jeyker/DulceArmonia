@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dulce Armonía | Pastelería Artesanal</title>
 <meta name="description" content="Tortas clásicas, tartas tradicionales y personalizadas. Calidad artesanal para tus mejores momentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
 
@@ -48,7 +49,6 @@
     </div>
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="eyebrow hero-in hero-in--1">Pastelería Artesanal · General Galarza</p>
       <h1 class="hero-title">
         <span class="hero-in hero-in--2">Dulce</span><br>
         <span class="hero-in hero-in--3"><em>Armonía</em></span>
@@ -71,7 +71,7 @@
     <div class="container intro-grid">
       <div class="intro-visual reveal">
         <div class="intro-panel">
-          <img class="parallax-img" data-speed="0.15" src="assets/images/galeria_dia_de_la_madre.jpg" alt="Torta artesanal decorada con flores" loading="lazy">
+          <img class="parallax-img" data-speed="0.15" src="assets/images/galeria_dia_de_la_madre.jpg" alt="Torta artesanal decorada con flores - Dulce Armonía, General Galarza" loading="lazy">
           <span class="intro-panel-line"></span>
           <p class="intro-panel-word">Hecho<br>a mano</p>
         </div>
@@ -95,15 +95,352 @@
       <h2 class="section-title center reveal">Tortas &amp; Tartas</h2>
 
       <div class="menu-tabs reveal" role="tablist" aria-label="Categorías del menú">
-        <button class="menu-tab is-active" data-filter="tortas" role="tab" aria-selected="true">Tortas Clásicas y Personalizadas</button>
-        <button class="menu-tab" data-filter="tartas" role="tab" aria-selected="false">Tartas Tradicionales</button>
+        <span class="menu-tab-indicator" aria-hidden="true"></span>
+        <button class="menu-tab is-active" data-filter="tortas" role="tab" aria-selected="true">Tortas</button>
+        <button class="menu-tab" data-filter="tartas" role="tab" aria-selected="false">Tartas</button>
       </div>
 
-      <p class="menu-size-note reveal" id="menuSizeNote">Disponibles en diámetros de 16 cm, 18 cm y 20 cm.</p>
+      <p class="menu-size-note reveal" data-categoria="tortas">16 cm (6 a 8 porciones) · 18 cm (10 a 12 porciones) · 20 cm (14 a 16 porciones).</p>
+      <p class="menu-size-note reveal" data-categoria="tartas" hidden>Disponibles en diámetros de 20 cm y 24 cm.</p>
 
       <div class="product-grid" id="productGrid">
-        <!-- Las tarjetas de producto se generan dinámicamente desde js/script.js -->
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Matilda" data-description="<p>Bizcochuelo súper húmedo de chocolate, cubierto con una intensa ganache de chocolate.</p><p>Opciones de relleno a elección:</p><ul><li>Dulce de leche repostero</li><li>Dulce de leche con nueces <strong>(contiene frutos secos)</strong></li><li>Ganache de chocolate</li></ul><p>Disponibles en diámetros de 16 cm, 18 cm y 20 cm.</p>">
+            <img class="product-photo" src="assets/images/torta_matilda.jpg" alt="Matilda - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Matilda</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Matilda." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Red Velvet" data-description="Bizcochuelo aterciopelado de cacao con frosting de queso crema.">
+            <img class="product-photo" src="assets/images/torta_red_velvet.jpg" alt="Red Velvet - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Red Velvet</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Red%20Velvet." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Cheesecake" data-description="Cheesecake horneado con coulis de frutos rojos.">
+            <img class="product-photo" src="assets/images/torta_cheesecake.jpg" alt="Cheesecake - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Cheesecake</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Cheesecake." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Carrot Cake" data-description="Bizcochuelo de zanahoria y especias con frosting de queso crema.">
+            <img class="product-photo" src="assets/images/torta_carrot_cake.jpg" alt="Carrot Cake - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Carrot Cake</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Carrot%20Cake." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Tiramisú" data-description="Bizcochuelo embebido en café con crema de mascarpone y cacao.">
+            <img class="product-photo" src="assets/images/torta_tiramisu.jpg" alt="Tiramisú - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Tiramisú</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Tiramis%C3%BA." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Selva Negra" data-description="Bizcochuelo de chocolate con cerezas y crema chantilly.">
+            <img class="product-photo" src="assets/images/torta_selva_negra.jpg" alt="Selva Negra - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Selva Negra</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Selva%20Negra." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Chajá" data-description="Merengue, crema y duraznos entre capas de bizcochuelo.">
+            <img class="product-photo" src="assets/images/torta_chaja.jpg" alt="Chajá - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Chajá</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Chaj%C3%A1." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Chocotorta" data-description="Capas de galletitas de chocolate con dulce de leche y queso crema.">
+            <img class="product-photo" src="assets/images/torta_chocotorta.jpg" alt="Chocotorta - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Chocotorta</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Chocotorta." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Rogel" data-description="Capas finas de masa con dulce de leche y merengue italiano.">
+            <img class="product-photo" src="assets/images/torta_rogel.jpg" alt="Rogel - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Rogel</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Rogel." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Brownie" data-description="Bizcochuelo húmedo de chocolate y nueces.">
+            <img class="product-photo" src="assets/images/torta_brownie.jpg" alt="Brownie - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Brownie</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Brownie." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Limón y Arándanos" data-description="Bizcochuelo de limón con curd cítrico y arándanos.">
+            <img class="product-photo" src="assets/images/torta_limon_y_arandanos.jpg" alt="Limón y Arándanos - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Limón y Arándanos</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Lim%C3%B3n%20y%20Ar%C3%A1ndanos." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Pistacho y Frutos Rojos" data-description="Crema de pistacho con frutos rojos frescos.">
+            <img class="product-photo" src="assets/images/torta_pistacho_y_frutos_rojos.jpg" alt="Pistacho y Frutos Rojos - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Pistacho y Frutos Rojos</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Pistacho%20y%20Frutos%20Rojos." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Torta Helada" data-description="Postre helado de crema y chocolate, ideal para el calor.">
+            <img class="product-photo" src="assets/images/torta_helada.jpg" alt="Torta Helada - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Torta Helada</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Torta%20Helada." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tortas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Torta Salada" data-description="Capas de pan de miga con rellenos salados a elección.">
+            <img class="product-photo" src="assets/images/torta_salada.jpg" alt="Torta Salada - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Torta Salada</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Torta%20Salada." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Lemon Pie" data-description="Base de masa dulce con curd de limón y merengue tostado.">
+            <img class="product-photo" src="assets/images/tarta_lemon_pie.jpg" alt="Lemon Pie - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Lemon Pie</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Lemon%20Pie." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Frutilla" data-description="Base de masa dulce con crema pastelera y frutillas frescas.">
+            <img class="product-photo" src="assets/images/tarta_frutilla.jpg" alt="Frutilla - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Frutilla</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            <p class="product-note">Sujeto a disponibilidad de fruta de estación.</p>
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Frutilla." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Durazno" data-description="Base de masa dulce con crema y duraznos en almíbar.">
+            <img class="product-photo" src="assets/images/tarta_durazno.jpg" alt="Durazno - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Durazno</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            <p class="product-note">Sujeto a disponibilidad de fruta de estación.</p>
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Durazno." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Frutal" data-description="Base de masa dulce con crema pastelera y frutas de estación.">
+            <img class="product-photo" src="assets/images/tarta_frutal.jpg" alt="Frutal - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Frutal</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            <p class="product-note">Sujeto a disponibilidad de fruta de estación.</p>
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Frutal." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Coco" data-description="Base de masa dulce con dulce de leche y coco rallado.">
+            <img class="product-photo" src="assets/images/tarta_coco.jpg" alt="Coco - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Coco</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Coco." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Pastafrola" data-description="Masa quebrada rellena de dulce de membrillo o batata.">
+            <img class="product-photo" src="assets/images/tarta_pastafrola.jpg" alt="Pastafrola - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Pastafrola</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Pastafrola." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Ricota" data-description="Masa quebrada rellena de ricota, huevo y limón.">
+            <img class="product-photo" src="assets/images/tarta_ricota.jpg" alt="Ricota - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Ricota</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Ricota." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-categoria="tartas">
+          <div class="product-photo-wrap" data-lightbox-trigger data-caption="Brownie" data-description="Base de brownie de chocolate con dulce de leche y merengue.">
+            <img class="product-photo" src="assets/images/tarta_brownie.jpg" alt="Brownie - Dulce Armonía, pastelería artesanal en General Galarza"
+                 onerror="this.onerror=null;this.src=&#39;assets/images/placeholder.svg&#39;;">
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">Brownie</h3>
+            <span class="product-tag">Precios sujetos a cotización</span>
+            
+            <a class="product-consult" href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20y%20precio%20de%3A%20Brownie." target="_blank" rel="noopener">
+              Consultar <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
       </div>
+
+      <p class="menu-next reveal" data-categoria="tortas">
+        ¿Buscabas algo más tradicional? <a href="#menu" class="text-link" data-goto-tab="tartas">Ver Tartas <span>&rarr;</span></a>
+      </p>
+      <p class="menu-next reveal" data-categoria="tartas" hidden>
+        ¿Buscabas una torta? <a href="#menu" class="text-link" data-goto-tab="tortas">Ver Tortas <span>&rarr;</span></a>
+      </p>
 
       <p class="menu-footnote reveal">Nota: la disponibilidad de frutillas y frutas de estación está sujeta a la temporada; los precios pueden variar según disponibilidad de mercado.</p>
     </div>
@@ -150,18 +487,27 @@
           <span class="order-number">01</span>
           <div>
             <h3>Tortas Clásicas y Tartas</h3>
-            <p>Pedidos con <strong>24 horas</strong> de anticipación.</p>
+            <p>Pedidos con <strong>24 a 48 hs</strong> de anticipación (sujeto a disponibilidad de agenda).</p>
           </div>
         </div>
-        <div class="order-item reveal">
+        <a class="order-item order-item--link reveal"
+           href="https://wa.me/5493444520791?text=Hola%2C%20quisiera%20saber%20qu%C3%A9%20tienen%20disponible%20para%20entrega%20inmediata."
+           target="_blank" rel="noopener">
           <span class="order-number">02</span>
+          <div>
+            <h3>¿Lo querés para hoy?</h3>
+            <p>Consultá nuestro <strong>Stock Diario</strong> para entrega o retiro inmediato. <span class="order-item-arrow">&rarr;</span></p>
+          </div>
+        </a>
+        <div class="order-item reveal">
+          <span class="order-number">03</span>
           <div>
             <h3>Tortas Personalizadas</h3>
             <p>Pedidos sencillos: <strong>3 días</strong> de anticipación. Pedidos complejos: <strong>7 días</strong> de anticipación.</p>
           </div>
         </div>
         <div class="order-item reveal">
-          <span class="order-number">03</span>
+          <span class="order-number">04</span>
           <div>
             <h3>Reserva</h3>
             <p>Todos los pedidos se confirman únicamente con el pago del <strong>50%</strong> del valor total en concepto de seña.</p>
@@ -233,7 +579,7 @@
 <footer class="site-footer" id="contacto">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <span class="footer-badge"><img src="assets/images/logo.png" alt="Dulce Armonía" loading="lazy"></span>
+      <span class="footer-badge"><img src="assets/images/logo.png" alt="Dulce Armonía - Pastelería Artesanal en General Galarza" loading="lazy"></span>
       <p class="footer-tagline">Pastelería Artesanal</p>
     </div>
 
@@ -276,11 +622,11 @@
   <figure class="lightbox-figure">
     <img id="lightboxImg" src="" alt="">
     <figcaption id="lightboxCaption"></figcaption>
-    <p id="lightboxDescription" class="lightbox-description"></p>
+    <div id="lightboxDescription" class="lightbox-description"></div>
   </figure>
 </div>
 
 <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
-<script src="js/script.js?v=15"></script>
+<script src="js/script.js?v=20"></script>
 </body>
 </html>
