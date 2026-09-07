@@ -588,7 +588,7 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 4px;
-  background: var(--hairline);
+  background: var(--cream);
 }
 
 .product-card {
